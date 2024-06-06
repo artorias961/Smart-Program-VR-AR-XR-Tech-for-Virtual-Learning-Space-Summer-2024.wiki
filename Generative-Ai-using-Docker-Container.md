@@ -4,7 +4,7 @@
 We are going to need to install Miniforge and install a few packages. In the Miniforge terminal type in the following:
 ```python
 pip install numpy
-pip install flask
+pip install Flask
 pip install scikit-learn
 pip install llama-cpp-python
 ```
@@ -40,11 +40,44 @@ Once you have downloaded the GGUF file, drag the file to the file path of the ot
 
 
 
-# Setting up llama Ai
+# Setting up llama docker container
+
+To setup a llama docker container we are going to divide the workload into 3 different parts. One will focus on the llama CPU, how to host a website server, and then create the docker container that will have all the files.
+
+## Setting up Llama CPU
+
+To setup [llama](https://llama.meta.com), you ***MUST HAVE*** the GGUF, GitHub repository files, and python setup correctly. If you don't have the files downloaded then here *(just make sure you name the file "llama_cpu.py")*:
+```python
+from llama_cpp import Llama
+
+# Put the location of to the GGUF model that you've download from HuggingFace here
+model_path = "**path to the GGUF file**"
+
+# Create a llama model
+model = Llama(model_path=model_path)
+
+# Prompt creation
+system_message = "You are a helpful assistant"
+user_message = "Generate a list of 5 funny dog names"
+
+prompt = f"""<s>[INST] <<SYS>>
+{system_message}
+<</SYS>>
+{user_message} [/INST]"""
+
+# Model parameters
+max_tokens = 100
+
+# Run the model
+output = model(prompt, max_tokens=max_tokens, echo=True)
+
+# Print the model output
+print(output)
+```
 
 
 
-To setup [llama](https://llama.meta.com), you ***MUST HAVE*** the GGUF, GitHub repository files, and python setup correctly. Anyways open [Visual Studio Code](https://code.visualstudio.com/download) where you application should look like the following:
+Anyways open [Visual Studio Code](https://code.visualstudio.com/download) where you application should look like the following:
 
 
 
@@ -55,7 +88,7 @@ To setup [llama](https://llama.meta.com), you ***MUST HAVE*** the GGUF, GitHub r
 </p>
 
 
-Looking at **line 4**, we are going to modify the string and replace it with the llama chat GGUF file. My file path could be different than yours but in **line 4** I will change it to *generative_ai_docker_container/llama-2–7b-chat.Q2_K.gguf*. As you can see the following
+Looking at **line 4**, we are going to modify the string and replace it with the llama chat GGUF file. My file path could be different than yours but in **line 4** I will change it to *generative_ai_docker_container/llama-2–7b-chat.Q2_K.gguf* or *llama-2–7b-chat.Q2_K.gguf*. As you can see the following
 
 <p align="center">
   <img width="460" height="300" src="https://github.com/artorias961/Smart-Program-VR-AR-XR-Tech-for-Virtual-Learning-Space-Summer-2024/assets/54751574/effce7b4-d476-42d7-b006-ce9ee3103280">
@@ -87,6 +120,90 @@ With the same image, here is the output of the model:
 <p align="center">
   <img width="460" height="300" src="https://github.com/artorias961/Smart-Program-VR-AR-XR-Tech-for-Virtual-Learning-Space-Summer-2024/assets/54751574/0c7fb4be-fe88-4015-867b-a58f48eb5cfa">
 </p>
+
+
+## Creating a localhost server
+
+We are going to use the python library [Flask](https://flask.palletsprojects.com/en/3.0.x/) to host out website but we will focus more on the API section. If you do not have the file downloaded then here is the basic code you need for now:
+```python
+from flask import Flask, request, jsonify
+from llama_cpp import Llama
+
+# Create a Flask object
+app = Flask("Llama server")
+model = None
+
+
+@app.route('/llama', methods=['POST'])
+def generate_response():
+    global model
+    
+    try:
+        data = request.get_json()
+
+        # Check if the required fields are present in the JSON data
+        if 'system_message' in data and 'user_message' in data and 'max_tokens' in data:
+            system_message = data['system_message']
+            user_message = data['user_message']
+            max_tokens = int(data['max_tokens'])
+
+            # Prompt creation
+            prompt = f"""<s>[INST] <<SYS>>
+            {system_message}
+            <</SYS>>
+            {user_message} [/INST]"""
+            
+            # Create the model if it was not previously created
+            if model is None:
+                model_path = "./llama-2-7b-chat.Q2_K.gguf"
+                model = Llama(model_path=model_path)
+             
+            # Run the model
+            output = model(prompt, max_tokens=max_tokens, echo=True)
+            
+            return jsonify(output)
+
+        else:
+            return jsonify({"error": "Missing required parameters"}), 400
+
+    except Exception as e:
+        return jsonify({"Error": str(e)}), 500
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5000, debug=True)
+```
+
+Anyways, the server should be working. In Visual Studio Code, open the *terminal* and you are going to run the following command to make a localhost:
+```bash
+python llama_cpu_server.py
+```
+*NOTE: This is not your "normal" website like you browse everyday. Think of this website back of the 1990s where you need to send some word to get something out of it essentially you calling an API:). I recommend using [Postman](https://www.postman.com) or [Insomnia](https://insomnia.rest/download). Once you download this, you will need your Llama output (look at your terminal that had an ID)*
+
+
+## Creating a Docker Container
+Now we are going to create a simple docker container!!! We have the llama AI model and the website server to create a docker container. If you do not have the file download then here is the code:
+```docker
+# Use an official Python runtime as a parent image
+FROM python
+
+# Set the working directory in the container
+WORKDIR /app
+
+# Copy the current directory contents into the container at /app
+COPY ./llama_cpu_server.py /app/llama_cpu_server.py
+COPY **your gguf model here** /app/**your gguf model here**
+
+# Install any needed packages specified in requirements.txt
+RUN pip install llama-cpp-python
+RUN pip install Flask
+
+# Expose port 5000 to the world outside this container
+EXPOSE 5000
+
+# Run app.py when the container launches
+CMD ["python", "llama_cpu_server.py"]
+```
+*HINT: A reminder what docker does. Docker does not know anything until you feed it some information and give it commands what to do with this information. What we are going to do is find our server file path, llama AI model path, download the necessary python files, and give it computer commands to run all of this.*
 
 
 
