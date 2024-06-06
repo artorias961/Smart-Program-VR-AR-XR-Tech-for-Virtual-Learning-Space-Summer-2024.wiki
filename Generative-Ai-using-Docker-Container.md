@@ -205,7 +205,11 @@ CMD ["python", "llama_cpu_server.py"]
 ```
 *HINT: A reminder what docker does. Docker does not know anything until you feed it some information and give it commands what to do with this information. What we are going to do is find our server file path, llama AI model path, download the necessary python files, and give it computer commands to run all of this.*
 
-
+To run the docker container, go to the terminal in VS Code and type in the following:
+```bash
+docker build -t llama-cpu-server .
+docker run -p 5000:5000 llama-cpu-server
+```
 
 
 # Reference
