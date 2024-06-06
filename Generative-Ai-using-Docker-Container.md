@@ -182,7 +182,7 @@ python llama_cpu_server.py
 
 ## Creating a Docker Container
 Now we are going to create a simple docker container!!! We have the llama AI model and the website server to create a docker container. If you do not have the file download then here is the code:
-```docker
+```bash
 # Use an official Python runtime as a parent image
 FROM python
 
