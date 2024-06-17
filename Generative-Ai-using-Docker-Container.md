@@ -10,6 +10,11 @@ pip install llama-cpp-python
 ```
 *NOTE: If you do not have Miniforge install, then click the MINIFORGE link. Follow the instructions then come back. Also, if you could not install "llama-cpp-python" then do "conda install llama-cpp-python"*
 
+*NOTE 2: Installing the llama-cpp-python package requires a c++ build tools to be available on your system or else the installation will fail with an error. Linux and Mac should already have the build tools preinstalled, otherwise you can install them through your system's package manager. On Windows, you can download the MSVC build tools through Microsoft official [website](https://visualstudio.microsoft.com/visual-cpp-build-tools)*. Make sure to tick the check box "Desktop development with C++" on the installer. 
+
+<p align="center">
+  <img width="460" height="300" src="https://github.com/artorias961/Smart-Program-VR-AR-XR-Tech-for-Virtual-Learning-Space-Summer-2024/assets/22505936/b676bcb2-1651-4694-ab7f-e6018b431367">
+
 The next thing you need to do is download the files from the GitHub repository. 
 
 ## Installing Ai Framework
