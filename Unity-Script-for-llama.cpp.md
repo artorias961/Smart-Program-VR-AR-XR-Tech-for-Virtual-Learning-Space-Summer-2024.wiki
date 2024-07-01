@@ -4,7 +4,6 @@ Initial code
 ```c#
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.Networking;
@@ -19,12 +18,14 @@ public class NewBehaviourScript : MonoBehaviour
 
     IEnumerator Upload()
     {
-        String myPrompt = "\"What is the solution of 1 + 3?\"";
-        //print("{ \"prompt\": " + myPrompt + "}");
+        String question = "Can you tell me how what is the solution of 3 + 4*(7-2)?"; //Put your question here
+        String system = "You are a helpful assistant. Your top priority is achieving user fulfillment via helping them with their requests."; //change the ai's behavior here if you need it to act differently
+        String prompt = $" \"prompt\": \"[INST] <<SYS>> {system} <</SYS>> {question} [/INST]\"  ";
+        
         
         Stopwatch st = new Stopwatch();
         st.Start();
-        using (UnityWebRequest www = UnityWebRequest.Post("http://localhost:8080/completions", "{ \"prompt\": " + myPrompt + "}", "application/json"))
+        using (UnityWebRequest www = UnityWebRequest.Post("http://localhost:8080/completions", $"{{ {prompt} }}", "application/json"))
         {
             yield return www.SendWebRequest();
 
@@ -34,8 +35,9 @@ public class NewBehaviourScript : MonoBehaviour
             }
             else
             {
+                print(question);
                 print(www.downloadHandler.text);
-                MyOutput.PrintOutput(www.downloadHandler.text);
+                PrintOutput(www.downloadHandler.text);
                 UnityEngine.Debug.Log("Form upload complete!");
             }
         }
@@ -47,32 +49,17 @@ public class NewBehaviourScript : MonoBehaviour
     public class MyOutput
     {
         public string content;
+        
+        public static MyOutput CreateFromJSON(String jsonString){
 
-        public static void PrintOutput(String str){
-            
-            print(JsonUtility.FromJson<MyOutput>(str).content);
+            return JsonUtility.FromJson<MyOutput>(jsonString);
         }
     }
-}
-```
 
-Want the code to use chat completion style like this curl command
-```bash
-$ curl http://localhost:8080/v1/chat/completions -H "Content-Type: application/json" -d '{
-"model": "gpt-3.5-turbo",
-"messages": [
-{
-    "role": "system",
-    "content": "You are a helpful assistant. Your top priority is achieving user fulfillment via helping them with their requests."
-},
-{
-    "role": "user",
-    "content": "Can you tell me what is electrical engineering?"
+    public void PrintOutput(String jsonString){
+        MyOutput test = MyOutput.CreateFromJSON(jsonString);
+        string outString = test.content;
+        print(outString);
+    }
 }
-]
-}'
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100  1402  100  1109  100   293     34      9  0:00:32  0:00:31  0:00:01   252{"choices":[{"finish_reason":"stop","index":0,"message":{"content":"Of course! Electrical engineering is a field of engineering that deals with the design, development, and application of electrical systems, including electrical circuits, electronics, and electromagnetism. It is a broad field that encompasses a wide range of applications, including power generation and distribution, telecommunications, computer hardware and software, and medical devices, among others. Electrical engineers use mathematical and scientific principles to design and develop these systems, and they are responsible for ensuring that they are safe, efficient, and reliable. They often work in multidisciplinary teams, collaborating with other engineers and professionals to develop innovative solutions to complex problems. Is there anything else you would like to know about electrical engineering?<|im_end|>","role":"assistant"}}],"created":1719560312,"model":"gpt-3.5-turbo","object":"chat.completion","usage":{"completion_tokens":163,"prompt_tokens":77,"total_tokens":240},"id":"chatcmpl-yq8IU2isV78iUxHHUKxSNLioVsG4274v"}
-
 ```
