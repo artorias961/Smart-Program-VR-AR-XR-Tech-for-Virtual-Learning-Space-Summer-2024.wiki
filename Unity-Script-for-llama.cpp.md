@@ -1,6 +1,5 @@
 WIP. Subjected to change.
 
-Initial code
 ```c#
 using System;
 using System.Collections;
