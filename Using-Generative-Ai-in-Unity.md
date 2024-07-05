@@ -12,7 +12,7 @@ Once we have downloaded the zip file and extracted them, we should have a bunch 
 
 We need to look for an executable called **llama-server**, as that is the program we will be using. The wiki page of llama.cpp has a [llama-server](https://github.com/ggerganov/llama.cpp/blob/master/examples/server/README.md) section that goes into extensive detail on how to run the program. For this project, we just need to know enough to host the server with our llama-2 LLM.
 
-**Note**: For this tutorial, I will be using the _llama-2-7b-chat.Q4_K_M.gguf_ model, but you are free to choose any of its variants.
+**Note**: For this tutorial, I will be using the _llama-2-7b-chat.Q4_K_M.gguf_ model, but you are free to choose any of its variants. If you are using another GGUF file, make sure to replace the name _llama-2-7b-chat.Q4_K_M.gguf_ in the commands below with the name of your file.
 
 Assume that we have already downloaded the GGUF file from _TheBloke_, place the file in the same folder where **llama-server** resides. We will run the following command
 
