@@ -20,9 +20,18 @@ This resource is designed to help students like you learn the basics of powerful
 
 A [virtual machine](https://en.wikipedia.org/wiki/Virtual_machine) (VM) is a software emulation of a physical computer that runs an entire operating system (OS) stack, including the kernel, on top of a physical server's hardware via a hypervisor. This setup allows multiple VMs to operate independently on the same physical hardware, each with its own full-fledged OS. In contrast, **Docker** and other container technologies share the host OS among containers, making them much lighter and more resource-efficient than VMs. Containers package applications and their dependencies, but not the entire OS, which results in faster startup times and less overhead. Thus, while VMs provide complete isolation at the expense of greater resource use, containers offer a more streamlined, efficient approach to running applications.
 
-# What is GGUF and GGML?
+## What is GGUF and GGML?
 
 [GGUF (Generic GPU Framework) and GGML (Generic Machine Learning Library)](https://medium.com/@phillipgimmi/what-is-gguf-and-ggml-e364834d241c) are terms that could be associated with technologies aimed at optimizing machine learning and computational tasks on GPUs. Generally, such frameworks and libraries are designed to facilitate faster computation, easier model deployment, and more efficient use of hardware resources. GGUF refers to a framework designed to leverage GPU capabilities for a variety of applications, while GGML is a library designed to support machine learning operations specifically.
+
+## What is NuGet
+
+[NuGet](https://www.nuget.org) is a package manager for .NET, helping developers find, install, and manage libraries and tools for their projects. It simplifies the process of adding third-party libraries and dependencies, ensuring that they are properly integrated into .NET applications. The official website provides access to a vast repository of packages, tools, and documentation.
+
+
+
+
+
 
 
 
