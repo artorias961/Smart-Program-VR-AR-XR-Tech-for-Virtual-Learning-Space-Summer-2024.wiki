@@ -1,4 +1,6 @@
-WIP. Subjected to change.
+In this section, we will create a Unity script that allows us to connect and send question to our local Ai server.
+# Requirements
+We should have Unity installed. Installation instructions can be found [here](https://github.com/artorias961/Smart-Program-VR-AR-XR-Tech-for-Virtual-Learning-Space-Summer-2024/wiki/Software-Installation-and-Setup#installing-unity).
 
 ```c#
 using System;
