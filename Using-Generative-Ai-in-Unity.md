@@ -5,12 +5,12 @@ We should have Unity installed. Installation instructions can be found [here](ht
 For our Ai, we will be using the open source [llama.cpp](https://github.com/ggerganov/llama.cpp) project alongside the large language model llama-2-7B-Chat from _[TheBloke](https://huggingface.co/TheBloke/Llama-2-7B-Chat-GGUF)_. We also have to make sure that the LLM we downloaded is a **CHAT** model, or else the Ai won't respond correctly to our prompt.
 
 ## Installing and hosting llama-server 
-To install llama.cpp, we can either build the program yourself by following the instruction on the project page, or we can go over to the project's [releases](https://github.com/ggerganov/llama.cpp/releases) page and download the correct pre-built zip file based on our system's architecture.
-Once we have downloaded the zip file and extracted them, we should have a bunch of executable files inside our working folder.
+To install llama.cpp, we can either build the program ourselves by following the instruction on the project page, or we can go over to the project's [releases](https://github.com/ggerganov/llama.cpp/releases) page and download the correct pre-built zip file based on our system's architecture.
+Once we have downloaded the zip file and extracted them, we should have a bunch of executable files inside our folder.
 <p align="center">
   <img width="460" height="300" src="https://github.com/artorias961/Smart-Program-VR-AR-XR-Tech-for-Virtual-Learning-Space-Summer-2024/assets/22505936/d1dcf143-7ee5-4b29-989c-a2ec9fd5c64d">
 
-The file we will be using is a file called **llama-server**. The wiki page of llama.cpp has a [llama-server](https://github.com/ggerganov/llama.cpp/blob/master/examples/server/README.md) section that goes into extensive detail on how to run the file. For this project, we just need to know enough to host the server with our llama-2 LLM.
+We need to look for an executable called **llama-server**, as that is the program we will be using. The wiki page of llama.cpp has a [llama-server](https://github.com/ggerganov/llama.cpp/blob/master/examples/server/README.md) section that goes into extensive detail on how to run the program. For this project, we just need to know enough to host the server with our llama-2 LLM.
 
 **Note**: For this tutorial, I will be using the _llama-2-7b-chat.Q4_K_M.gguf_ model, but you are free to choose any of its variants.
 
