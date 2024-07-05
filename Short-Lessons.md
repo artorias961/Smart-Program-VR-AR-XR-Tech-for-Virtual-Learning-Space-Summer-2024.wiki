@@ -26,7 +26,7 @@ A [virtual machine](https://en.wikipedia.org/wiki/Virtual_machine) (VM) is a sof
 
 ## What is NuGet
 
-[NuGet](https://www.nuget.org) is a package manager for .NET, helping developers find, install, and manage libraries and tools for their projects. It simplifies the process of adding third-party libraries and dependencies, ensuring that they are properly integrated into .NET applications. The official website provides access to a vast repository of packages, tools, and documentation.
+[NuGet](https://www.nuget.org) is a package manager for .NET, helping developers find, install, and manage libraries and tools for their projects. It simplifies the process of adding third-party libraries and dependencies, ensuring that they are properly integrated into .NET applications.
 
 
 
