@@ -14,18 +14,21 @@ The file we will be using is a file called **llama-server**. The wiki page of ll
 
 **Note**: For this tutorial, I will be using the _llama-2-7b-chat.Q4_K_M.gguf_ model, but you are free to choose any of its variants.
 
-Assume that we have already downloaded the GGUF file from _TheBloke_, place the file in the same folder where **llama-server** resides. Then run the following command
+Assume that we have already downloaded the GGUF file from _TheBloke_, place the file in the same folder where **llama-server** resides. We will run the following command
 
 **Linux/Mac**
-```console
+```bash
 ./llama-server -m llama-2-7b-chat.Q4_K_M.gguf
 ```
 **Windows**
-
+```powershell
+.\llama-server.exe -m llama-2-7b-chat.Q4_K_M.gguf
+```
+If we have done everything correctly, we will get an output on our terminal that is similar to the image below.  
 <p align="center">
   <img width="460" height="300" src="https://github.com/artorias961/Smart-Program-VR-AR-XR-Tech-for-Virtual-Learning-Space-Summer-2024/assets/22505936/91db5f86-b347-4274-93b3-094b00c9a893">
 
-
+Unity code:
 ```c#
 using System;
 using System.Collections;
