@@ -2,6 +2,10 @@ In this section, we will create a Unity script that allows us to connect and sen
 # Requirements
 We should have Unity installed. Installation instructions can be found [here](https://github.com/artorias961/Smart-Program-VR-AR-XR-Tech-for-Virtual-Learning-Space-Summer-2024/wiki/Software-Installation-and-Setup#installing-unity).
 
+For our Ai, we will be using the open source [llama.cpp](https://github.com/ggerganov/llama.cpp) project alongside the large language model llama-2-7B-Chat from _[TheBloke](https://huggingface.co/TheBloke/Llama-2-7B-Chat-GGUF)_.
+
+## Installing and hosting llama.cpp-server 
+
 ```c#
 using System;
 using System.Collections;
