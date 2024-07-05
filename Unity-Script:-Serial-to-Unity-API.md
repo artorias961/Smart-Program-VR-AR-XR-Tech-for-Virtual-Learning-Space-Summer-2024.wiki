@@ -68,49 +68,40 @@ using UnityEngine;
 
 public class SerialCommunication : MonoBehaviour
 {
-    // Declare a SerialPort object to manage the serial communication
     private SerialPort serialPort;
 
     void Start()
     {
-        // Initialize the SerialPort object with the specified COM port and baud rate
-        // Replace "COM3" with your actual COM port
-        serialPort = new SerialPort("COM3", 115200);
-        
-        // Open the serial port for communication
+        // This runs once when the script is loaded
+        // Replace "COM3" with your actual COM port <-------------- VERY IMPORTANT
+        serialPort = new SerialPort("COM4", 115200);
         serialPort.Open();
-        
-        // Log a message indicating that the serial port is open
         Debug.Log("Serial port opened.");
     }
 
     void Update()
     {
-        // Check if the serial port is open before attempting to read or write
+        // This runs once per frame
         if (serialPort.IsOpen)
         {
             try
             {
-                // Read incoming data from the serial port until a newline character is encountered
-                string incomingData = serialPort.ReadLine();
-                
-                // Log the received data for debugging purposes
-                Debug.Log("Received from ESP32: " + incomingData);
+                // Check if there's incoming data
+                if (serialPort.BytesToRead > 0)
+                {
+                    string incomingData = serialPort.ReadLine();
+                    Debug.Log("Received from ESP32: " + incomingData);
+                }
 
-                // Check if the space key is pressed to send data to the ESP32
+                // Send data to ESP32 if the space key is pressed
                 if (Input.GetKeyDown(KeyCode.Space))
                 {
-                    // Write a message to the serial port
                     serialPort.WriteLine("Hello from Unity!");
-                    
-                    // Log a message indicating that data has been sent to the ESP32
                     Debug.Log("Sent to ESP32: Hello from Unity!");
                 }
             }
-            // Catch any exceptions that occur during serial communication
             catch (System.Exception e)
             {
-                // Log a warning message if an error occurs
                 Debug.LogWarning("Serial communication error: " + e.Message);
             }
         }
@@ -118,17 +109,63 @@ public class SerialCommunication : MonoBehaviour
 
     void OnApplicationQuit()
     {
-        // Close the serial port if it is open when the application is quitting
+        // This runs once when the application is quitting
         if (serialPort != null && serialPort.IsOpen)
         {
             serialPort.Close();
-            
-            // Log a message indicating that the serial port has been closed
             Debug.Log("Serial port closed.");
         }
     }
 }
-
 ```
 
+
+## Arduino Code:
+
+```arduino
+
+
+#define LED_PIN 13
+// Creating a variable for increment
+int counter = 0;
+
+// Setup function runs once when the ESP32 starts
+void setup() {
+  // Initialize hardware serial communication at 115200 baud rate
+  Serial.begin(115200);
+   while (!Serial) {
+    ; // Wait for serial port to connect
+  }
+  
+  // Print a message to the serial monitor
+  Serial.println("ESP32 is ready to communicate with Unity");
+
+  // Initialize the LED pin as an output
+  pinMode(LED_PIN, OUTPUT);
+}
+
+void loop() {
+  // Check if data is available on the hardware serial
+  if (Serial.available()) {
+    // Read the incoming serial data
+    String message = Serial.readString();
+    // Print the received message to the serial monitor
+    Serial.println("Message from Unity: " + message);
+  }
+  
+  // Write a test message to the serial monitor at regular intervals
+  Serial.println("ESP32 is ready to communicate " + String(counter));
+  counter++;
+
+  // Turn the LED on
+  digitalWrite(LED_PIN, HIGH);
+  // Wait for half a second
+  delay(500);
+  // Turn the LED off
+  digitalWrite(LED_PIN, LOW);
+  // Wait for half a second
+  delay(500);
+}
+
+```
 
