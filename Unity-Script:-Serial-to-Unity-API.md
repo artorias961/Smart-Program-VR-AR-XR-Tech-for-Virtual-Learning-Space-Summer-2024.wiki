@@ -18,7 +18,7 @@ Notice that the extension is called *.nupkg*, its another way being compressed l
 ## Finding the correct System.IO.Ports DLL
 When you open the folder, it should look like this:
 <p align="center">
-  <img width="460" height="300" src="https://github.com/artorias961/Smart-Program-VR-AR-XR-Tech-for-Virtual-Learning-Space-Summer-2024/assets/54751574/97ad508d-9166-4e2d-873e-7941e0e3fced">
+  <img  src="https://github.com/artorias961/Smart-Program-VR-AR-XR-Tech-for-Virtual-Learning-Space-Summer-2024/assets/54751574/97ad508d-9166-4e2d-873e-7941e0e3fced">
 </p>
 
 
@@ -26,7 +26,7 @@ When you open the folder, it should look like this:
 
 Click *lib* and select *netStandard2.0*:
 <p align="center">
-  <img width="460" height="300" src="https://github.com/artorias961/Smart-Program-VR-AR-XR-Tech-for-Virtual-Learning-Space-Summer-2024/assets/54751574/c485535a-e443-4321-b316-2dd2b6607056">
+  <img  src="https://github.com/artorias961/Smart-Program-VR-AR-XR-Tech-for-Virtual-Learning-Space-Summer-2024/assets/54751574/c485535a-e443-4321-b316-2dd2b6607056">
 </p>
 
 
@@ -35,7 +35,7 @@ Click *lib* and select *netStandard2.0*:
 
 Where we want the DLL file only:
 <p align="center">
-  <img width="460" height="300" src="https://github.com/artorias961/Smart-Program-VR-AR-XR-Tech-for-Virtual-Learning-Space-Summer-2024/assets/54751574/f0a99645-6ddb-47b8-a0f2-7b0d0278ef0f">
+  <img  src="https://github.com/artorias961/Smart-Program-VR-AR-XR-Tech-for-Virtual-Learning-Space-Summer-2024/assets/54751574/f0a99645-6ddb-47b8-a0f2-7b0d0278ef0f">
 </p>
 
 
@@ -43,20 +43,20 @@ Where we want the DLL file only:
 We will be focusing in the bottom section of Unity:
 
 <p align="center">
-  <img width="460" height="300" src="https://github.com/artorias961/Smart-Program-VR-AR-XR-Tech-for-Virtual-Learning-Space-Summer-2024/assets/54751574/6a3a313d-bb65-4575-a36b-f90b8f1a1d4e">
+  <img  src="https://github.com/artorias961/Smart-Program-VR-AR-XR-Tech-for-Virtual-Learning-Space-Summer-2024/assets/54751574/6a3a313d-bb65-4575-a36b-f90b8f1a1d4e">
 </p>
 
 
 On the left tab, right click on the **Assets** folder and create a new folder where we will name it **Plugins**:
 
 <p align="center">
-  <img width="460" height="300" src="https://github.com/artorias961/Smart-Program-VR-AR-XR-Tech-for-Virtual-Learning-Space-Summer-2024/assets/54751574/923bc413-3bbd-4c90-9033-05cff5fee25d">
+  <img  src="https://github.com/artorias961/Smart-Program-VR-AR-XR-Tech-for-Virtual-Learning-Space-Summer-2024/assets/54751574/923bc413-3bbd-4c90-9033-05cff5fee25d">
 </p>
 
 Now copy the DLL file into the *Plugins* folder. Where you should have the following:
 
 <p align="center">
-  <img width="460" height="300" src="https://github.com/artorias961/Smart-Program-VR-AR-XR-Tech-for-Virtual-Learning-Space-Summer-2024/assets/54751574/26fd4689-ef27-4299-9463-79b0f6c7a15c">
+  <img  src="https://github.com/artorias961/Smart-Program-VR-AR-XR-Tech-for-Virtual-Learning-Space-Summer-2024/assets/54751574/26fd4689-ef27-4299-9463-79b0f6c7a15c">
 </p>
 
 
