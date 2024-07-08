@@ -1,8 +1,8 @@
-In this section, we will create a Unity script that allows us to connect and send question to our local Ai server.
+In this section, we will create a Unity script that allows us to connect and send question to our local AI server.
 # Requirements
 We should have Unity installed. Installation instructions can be found [here](https://github.com/artorias961/Smart-Program-VR-AR-XR-Tech-for-Virtual-Learning-Space-Summer-2024/wiki/Software-Installation-and-Setup#installing-unity).
 
-For our Ai, we will be using the open source [llama.cpp](https://github.com/ggerganov/llama.cpp) project alongside the large language model llama-2-7B-Chat from _[TheBloke](https://huggingface.co/TheBloke/Llama-2-7B-Chat-GGUF)_. We also have to make sure that the LLM we downloaded is a **CHAT** model, or else the Ai won't respond correctly to our prompt.
+For our AI, we will be using the open source [llama.cpp](https://github.com/ggerganov/llama.cpp) project alongside the large language model llama-2-7B-Chat from _[TheBloke](https://huggingface.co/TheBloke/Llama-2-7B-Chat-GGUF)_. We also have to make sure that the LLM we downloaded is a **CHAT** model, or else the AI won't respond correctly to our prompt.
 
 # Installing and hosting llama-server
 ## Downloading llama.cpp 
@@ -46,7 +46,25 @@ After typing our question, we will hit "send" and the AI will generate a reply f
 <p align="center">
 <img width="600" height="400" src="https://github.com/artorias961/Smart-Program-VR-AR-XR-Tech-for-Virtual-Learning-Space-Summer-2024/assets/22505936/6a273433-f808-4cbf-b807-3db8d528920c">
 
-##Integrating Llama-server to Unity
+# Connecting our Llama-server to Unity
+To connect Unity to the llama-server, we will be using Unity's HTTP request API. The llama-server's [documentation](https://github.com/ggerganov/llama.cpp/blob/master/examples/server/README.md#testing-with-curl) has an example of using the CURL command to prompt our question to the AI. We will adapt this format in our Unity code
+```bash
+curl --request POST \
+    --url http://localhost:8080/completion \
+    --header "Content-Type: application/json" \
+    --data '{"prompt": "Building a website can be done in 10 simple steps:","n_predict": 128}'
+```
+In Unity, we will create a new script and attach this script to our camera object. Unity has a documentation on using the [POST](https://docs.unity3d.com/ScriptReference/Networking.UnityWebRequest.Post.html) request that we will use alongside the format from the CURL request from above.
+
+One last thing to consider, llama-2 has a prompt [template](https://docs.unity3d.com/ScriptReference/Networking.UnityWebRequest.Post.html) that we need to follow. 
+```
+[INST] <<SYS>>
+You are a helpful assistant. Your top priority is achieving user fulfillment via helping them with their requests. 
+<</SYS>>
+{prompt}[/INST]
+```
+This is very important because the AI will start giving us incoherent response if we do not follow this format.           
+
 Unity code:
 ```c#
 using System;
