@@ -30,6 +30,16 @@ If we have done everything correctly, we will get an output on our terminal that
 <p align="center">
   <img width="460" height="300" src="https://github.com/artorias961/Smart-Program-VR-AR-XR-Tech-for-Virtual-Learning-Space-Summer-2024/assets/22505936/91db5f86-b347-4274-93b3-094b00c9a893">
 
+Accessing llama-server on a web browser
+![image](https://github.com/artorias961/Smart-Program-VR-AR-XR-Tech-for-Virtual-Learning-Space-Summer-2024/assets/22505936/d6c78474-e3a0-43c2-b377-b8f6b62527a9)
+
+Asking a question at the bottom
+![image](https://github.com/artorias961/Smart-Program-VR-AR-XR-Tech-for-Virtual-Learning-Space-Summer-2024/assets/22505936/f2c53466-493d-437a-b6a9-041f62686f05)
+
+Getting the answer
+![image](https://github.com/artorias961/Smart-Program-VR-AR-XR-Tech-for-Virtual-Learning-Space-Summer-2024/assets/22505936/6a273433-f808-4cbf-b807-3db8d528920c)
+
+
 Unity code:
 ```c#
 using System;
